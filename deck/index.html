@@ -30,15 +30,25 @@ ul{list-style:none}
 ul.sq li{position:relative;padding-right:38px;margin:14px 0}
 ul.sq li:before{content:"";position:absolute;right:4px;top:15px;width:12px;height:12px;border:3px solid var(--g);transform:rotate(24deg);border-radius:2px}
 .cards{display:flex;gap:22px}
-.card{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:24px 26px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.card{flex:1;display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:24px 26px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
 .card h4{font-size:28px;font-weight:700;margin-bottom:10px;color:var(--gd)}
 .card p{font-size:25px;line-height:1.5}
-.cards.xl .card{padding:32px 30px}.cards.xl .card p{font-size:30px}.cards.xl .card h4{font-size:34px}.xl4 .card p{font-size:28px!important}
+.cards.xl .card{padding:32px 30px}.cards.xl .card p{font-size:30px}.cards.xl .card h4{font-size:34px}.xl4 .card p{font-size:30px!important}.xl4 .card{justify-content:center}
 .card.hot{border-color:var(--r);border-width:2.5px}
 .card.hot h4{color:var(--r)}
 .stat{font-size:92px;font-weight:800;line-height:1;color:var(--r)}
 .stat.g{color:var(--gd)}
 .dil{background:var(--rp);border-radius:14px;padding:20px 28px 20px 26px;border-right:9px solid var(--r);font-size:28px;line-height:1.45;font-weight:400;margin-top:auto}
+.dil.plain:before{display:none}
+.tall{flex:1;min-height:0}.tall .card{justify-content:center}
+.grp{border-radius:16px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.grp>.kicker{margin:0 4px}
+.k17 .card{padding:14px 22px;justify-content:center}.k17 .card p{font-size:21.5px;line-height:1.38;margin-top:8px}.k17 .card h4{font-size:26px;margin-bottom:0}
+.rows p{font-size:25px;line-height:1.45;margin-top:12px}
+.eq .card{text-align:center}
+.ill svg{display:block;margin:0 auto 14px}
+.bar{height:34px;background:#EFEDE7;border-radius:8px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:8px}
 .dil:before{content:"דילמה";display:block;font-family:'Rubik';font-size:17px;font-weight:800;letter-spacing:3px;color:var(--r);margin-bottom:4px}
 .quote{font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:50px;line-height:1.35;color:var(--ink)}
 .quote .r{font-weight:900}
@@ -63,7 +73,7 @@ ul.sq li:before{content:"";position:absolute;right:4px;top:15px;width:12px;heigh
 .sep .ring{position:absolute;left:40px;top:50%;transform:translateY(-50%);width:560px;height:560px}
 .sep .txt{position:absolute;right:90px;top:50%;transform:translateY(-50%);width:560px}
 .sep .kicker{color:#9ED174;font-size:21px}
-.sep h2{color:#fff;font-size:92px;font-weight:800;margin:4px 0 12px}
+.sep h2{color:#fff;font-size:80px;line-height:1.08;font-weight:800;margin:4px 0 12px}
 .sep .q{font-size:36px;font-weight:300;color:#E7EDE2;line-height:1.35}
 .sep .logo-card{position:absolute;bottom:34px;right:90px;background:#fff;border-radius:10px;padding:8px 14px}
 .sep .logo-card img{width:120px;display:block}
@@ -77,7 +87,7 @@ ul.sq li:before{content:"";position:absolute;right:4px;top:15px;width:12px;heigh
 .clip.last .hd{font-size:36px}
 /* stations map */
 .map{flex:1;min-height:0;display:flex;align-items:center;gap:40px}
-.map svg{width:540px;height:540px;flex:none}
+.map svg{width:590px;height:538px;flex:none}
 /* mechanics ================================================= */
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#22211F;overflow:hidden;font-family:'Heebo',Arial,sans-serif}
@@ -112,11 +122,11 @@ html,body{height:100%;background:#22211F;overflow:hidden;font-family:'Heebo',Ari
 <section class="slide">
   <div class="kicker">מה השתנה מאז</div>
   <h2>מצ'אט שעונה, לסוכן שמבצע</h2>
-  <div class="cards xl" style="flex:1;min-height:0;align-items:center">
+  <div class="fill"><div class="cards xl eq">
     <div class="card f"><div class="stat g" style="font-size:54px">2023</div><h4 style="margin-top:14px">שואלים ומקבלים</h4><p>צ'אט שעונה על שאלות ומנסח טקסטים.</p></div>
     <div class="card f"><div class="stat g" style="font-size:54px">2025</div><h4 style="margin-top:14px">כלים שמעבדים ומייצרים</h4><p>מסכמים, מחפשים מקורות, ממפים ידע, ומייצרים תוצרים מוגבלים.</p></div>
     <div class="card hot f"><div class="stat" style="font-size:54px">2026</div><h4 style="margin-top:14px">סוכנים שעושים</h4><p>יכולים לעשות כמעט כל מה שאדם מוכשר מאוד יכול לעשות על מחשב.</p></div>
-  </div>
+  </div></div>
   <p class="f" style="font-size:31px;margin-top:26px">השאלה כבר לא רק מה המכונה <span class="r">כותבת</span>, אלא מה היא <span class="r">עושה</span>, ובשם מי.</p>
 </section>
 
@@ -131,35 +141,35 @@ html,body{height:100%;background:#22211F;overflow:hidden;font-family:'Heebo',Ari
 <section class="slide mid" style="background:var(--night);color:#fff">
   <div class="kicker" style="color:#9ED174">הדגמה</div>
   <h1 style="color:#fff">ועכשיו, בזמן אמת</h1>
-  <p class="lead" style="color:#C9D3C2;margin-top:18px">משימה אחת, מול כולם</p>
+  <img src="assets/img/ill-screen.svg" alt="" style="width:700px;margin-top:26px">
 </section>
 
 <!-- 5 -->
 <section class="slide">
-  <h2>שש שאלות, ועוד אחת</h2>
+  <h2>שש שאלות, ועוד אחת?</h2>
   <div class="map">
     <svg class="ringbig" data-active="7" data-mode="map"></svg>
     <div style="flex:1">
       <p style="font-size:30px">ערכת המצפן האתי שואלת שש שאלות על המכונה ש<b>כותבת ומייצרת</b>.</p>
-      <p class="f" style="font-size:34px;margin-top:30px;line-height:1.4">השאלה השביעית: מה קורה לאחריות, כשהמכונה כבר לא רק כותבת, <span class="r">אלא גם פועלת?</span></p>
+      <p class="f" style="font-size:40px;margin-top:34px;line-height:1.3;font-weight:700">האם השאלה השביעית היא <span class="r">שאלת האחריות?</span></p>
+      <p class="f" style="font-size:30px;margin-top:22px;line-height:1.45">מה קורה לאחריות כשהמכונה כבר לא רק כותבת, אלא גם פועלת?</p>
     </div>
   </div>
 </section>
 
 <!-- ===== 1 יושרה ===== -->
-<section class="slide sep" data-sep="1" data-t="יושרה" data-q="מי עשה את העבודה?"></section>
+<section class="slide sep" data-sep="1" data-t="יושרה לימודית" data-q="מי עשה את העבודה?"></section>
 
-<section class="slide" data-st="1">
-  <div class="split">
-    <div class="tx">
+<section class="slide" data-st="1" style="padding:64px 60px 24px">
+  <div class="split" style="gap:36px">
+    <div class="tx" style="flex:0 0 430px">
       <div class="kicker">לפני כ-2,400 שנה</div>
       <h2>אפלטון, "פיידרוס"</h2>
-      <p class="quote" style="font-size:44px">"הכתב יביא שכחה, ויעניק את <span class="r">מראית העין</span> של החוכמה."</p>
+      <p class="quote" style="font-size:38px">"הכתב יביא שכחה, ויעניק את <span class="r">מראית העין</span> של החוכמה."</p>
+      <img src="assets/img/phaedrus-cover-censored.jpg" alt="" style="height:170px;margin-top:26px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.15)">
+      <p style="font-size:14px;color:#9a978f;margin-top:14px">אפלטון, פיידרוס 274-275</p>
     </div>
-    <div class="im" style="gap:16px">
-      <img src="assets/img/phaedrus-text-crop.png" alt="" style="max-width:48%">
-      <img src="assets/img/phaedrus-cover-censored.jpg" alt="" style="max-width:48%">
-    </div>
+    <div class="im"><img src="assets/img/phaedrus-letters-to-students.png" alt="" style="max-height:632px;box-shadow:0 6px 22px rgba(0,0,0,.12);border-radius:6px"></div>
   </div>
 </section>
 
@@ -176,18 +186,31 @@ html,body{height:100%;background:#22211F;overflow:hidden;font-family:'Heebo',Ari
 </section>
 
 <section class="slide" data-st="1">
-  <h2>הפרדוקס: ביצוע מול למידה</h2>
-  <div class="cards">
-    <div class="card f"><h4>OECD, ינואר 2026</h4><p>עם צ'אט כללי התלמידים מפיקים תוצרים טובים יותר. אבל היתרון <span class="r">נעלם</span>, ולפעמים מתהפך, במבחן בלי הכלי.</p></div>
-    <div class="card f"><h4>סין, 26,811 תלמידים</h4><p>במשך 30 חודשים: ציוני שיעורי הבית עלו ב-18%, וציוני המבחנים <span class="r">ירדו ב-20%</span> בתוך חצי שנה.</p></div>
-  </div>
-  <p class="f" style="font-size:32px;margin:30px 0 24px">התוצר נראה טוב יותר. <span class="r">הלמידה</span> לא בהכרח קרתה.</p>
-  <div class="dil f">דוח מצוין שהבינה כתבה, ואף אחד לא חשב עליו. זו עבודה טובה? ושל מי היא?</div>
-  <div class="src">OECD Digital Education Outlook 2026 &middot; CEPR DP21577 (2026), מחקר תצפיתי שעוד לא עבר ביקורת עמיתים</div>
+  <h2 style="margin-bottom:12px">הפרדוקס: ביצוע מול למידה</h2>
+  <div class="fill"><div style="display:flex;gap:22px;align-items:stretch">
+    <div class="grp f" style="flex:2;background:var(--rp)">
+      <div class="kicker" style="color:var(--r)">כשהבינה עושה את העבודה</div>
+      <div class="cards eq" style="flex:1">
+        <div class="card" style="flex:1.75;padding:12px 20px"><h4 style="margin-bottom:4px">OECD, ינואר 2026</h4><p style="font-size:22px;line-height:1.4">עם צ'אט רגיל, התלמידים מפיקים תוצרים טובים יותר. אבל היתרון <span class="r">נעלם</span>, ולפעמים מתהפך, במבחן בלי הכלי.</p>
+          <p style="font-size:20px;line-height:1.4;margin-top:6px"><b>הניסוי המרכזי:</b> כ-1,000 תלמידי תיכון בטורקיה, במתמטיקה.</p>
+          <p style="font-size:21px;line-height:1.4;margin-top:6px;background:var(--rp);border-radius:8px;padding:5px 12px"><b>צ'אט רגיל:</b> שיפור של 48% בתרגול, אבל <b class="r">ירידה של 17% במבחן</b>.</p>
+          <p style="font-size:21px;line-height:1.4;margin-top:6px;background:var(--gp);border-radius:8px;padding:5px 12px"><b>צ'אט שנותן רמזים ולא תשובות:</b> שיפור של 127% בתרגול, <b class="g">ובמבחן אין ירידה</b>.</p></div>
+        <div class="card"><h4>סין, 26,811 תלמידים</h4><p style="font-size:24px">במשך 30 חודשים: ציוני שיעורי הבית עלו ב-18%, וציוני המבחנים <span class="r">ירדו ב-20%</span> בתוך חצי שנה.</p></div>
+      </div>
+    </div>
+    <div class="grp f" style="flex:1;background:var(--gp)">
+      <div class="kicker">כשהמורה מוביל</div>
+      <div class="cards eq" style="flex:1">
+        <div class="card"><h4>סיירה לאון, 1,763 תלמידים</h4><p style="font-size:26px">שמונה שבועות. המורים תכננו את השיעור והובילו את הדיון, והתלמידים למדו עם ג'מיני: <span class="g">שיפור ניכר במתמטיקה</span>.</p></div>
+      </div>
+    </div>
+  </div></div>
+  <p class="f" style="font-size:34px;margin:12px 0 26px;text-align:center">השאלה היא לא אם, <span class="r">אלא איך.</span></p>
+  <div class="src">OECD Digital Education Outlook 2026 &middot; Bastani et al., PNAS 2025 &middot; CEPR DP21577 (2026), מחקר תצפיתי שעוד לא עבר ביקורת עמיתים &middot; Google DeepMind, 9.6.2026, מחקר של החברה עצמה</div>
 </section>
 
 <!-- ===== 2 אמת ===== -->
-<section class="slide sep" data-sep="2" data-t="אמת" data-q="גם כשיודעים שזה מזויף"></section>
+<section class="slide sep" data-sep="2" data-t="זיוף האמת" data-q="גם כשיודעים שזה מזויף"></section>
 
 <section class="slide" data-st="2">
   <div class="vhead"><h2>יצירת וידאו, מרץ 2023</h2></div>
@@ -201,32 +224,35 @@ html,body{height:100%;background:#22211F;overflow:hidden;font-family:'Heebo',Ari
 
 <section class="slide" data-st="2">
   <h2>ההשלכות</h2>
-  <div class="cards xl" style="flex:1;min-height:0;align-items:center">
+  <div class="fill"><div class="cards xl eq">
     <div class="card f"><h4>בתי המשפט</h4><p>קליפורניה, 2025: שופטת דחתה תיק שלם, אחרי שגילתה שסרטון של עד היה מזויף.</p></div>
     <div class="card f"><h4>פוליטיקה</h4><p>אירלנד, 2025: מהדורת חדשות מזויפת "הודיעה" שמועמדת לנשיאות פורשת, יומיים לפני הבחירות.</p></div>
     <div class="card hot f"><h4>וגם בכיוון ההפוך</h4><p>כל הקלטה אמיתית אפשר עכשיו לפטור במשפט אחד: <b>"זה בינה מלאכותית"</b>.</p></div>
-  </div>
+  </div></div>
   <div class="src">NBC News 18.11.2025 &middot; RTÉ 22.10.2025</div>
 </section>
 
 <section class="slide" data-st="2">
   <h2>ידעו שזה מזויף, והסתמכו עליו בכל זאת</h2>
-  <div class="split" style="gap:40px">
-    <div style="flex:none;width:400px;background:var(--night);color:#fff;border-radius:16px;padding:34px 30px;text-align:center">
-      <div style="width:0;height:0;border-left:36px solid transparent;border-right:36px solid transparent;border-bottom:62px solid #F2C14E;margin:0 auto 18px;position:relative"><span style="position:absolute;top:16px;left:-6px;color:var(--night);font:800 38px Rubik">!</span></div>
-      <p style="font-size:30px;font-weight:500">הסרטון שתראו עכשיו<br><b style="color:#F2C14E">מזויף</b></p>
+  <div class="split" style="gap:44px">
+    <div class="tx" style="display:flex;flex-direction:column;gap:16px">
+      <p class="f" style="font-size:25px"><b>הניסוי:</b> הנבדקים צפו בסרטון מזויף, שבו אדם מודה בעבירה: פקיד שלקח שוחד, או משפיענית טבעונית שאכלה בשר.</p>
+      <p class="f" style="font-size:25px">לפני הצפייה, חלק מהם קיבלו אזהרה: <b>הסרטון הזה מזויף.</b> חלק האמינו לאזהרה, וחלק חשבו שהסרטון אמיתי.</p>
+      <p class="f" style="font-size:25px"><b>ואז שאלו אותם:</b> האם האדם אשם?</p>
     </div>
-    <div class="tx">
-      <p class="f">הנבדקים ראו סרטון מזויף של אדם, וקיבלו אזהרה שהוא מזויף.</p>
-      <div class="f" style="margin-top:22px"><div class="stat">כמחצית</div><p style="margin-top:10px">ממי שהאמינו לאזהרה עדיין הסתמכו על הסרטון, כשקבעו אם האדם <b>אשם</b>.</p></div>
+    <div style="flex:1.15;min-width:0">
+      <p class="f" style="font-size:21px;font-weight:700;margin-bottom:12px">כמה קבעו שהאדם אשם, בגלל מה שאמר בסרטון</p>
+      <div class="f" style="margin-bottom:16px"><p style="font-size:21px">צפו בסרטון <b>בלי אזהרה</b></p><div class="bar"><i style="width:87%;background:#8a877f"></i></div><p style="font-size:21px;font-weight:700">87%</p></div>
+      <div class="f" style="margin-bottom:16px"><p style="font-size:21px">קיבלו אזהרה, ו<b>אמרו במפורש שהם מאמינים שהסרטון מזויף</b></p><div class="bar"><i style="width:50%;background:var(--r)"></i></div><p style="font-size:21px;font-weight:700;color:var(--r)">כמחצית</p></div>
+      <div class="f"><p style="font-size:21px"><b>קבוצת ביקורת:</b> צפו באותו סרטון בלי קול, ולא שמעו את ההודאה</p><div class="bar"><i style="width:11%;background:var(--g)"></i></div><p style="font-size:21px;font-weight:700">כ-11%</p></div>
     </div>
   </div>
-  <div class="dil f">אם אזהרה לא מספיקה, מה כן?</div>
-  <div class="src">Clark &amp; Lewandowsky, Communications Psychology, 2.1.2026 &middot; שלושה ניסויים, 673 משתתפים</div>
+  <p class="f" style="font-size:30px;margin-top:16px">האזהרה עזרה, אבל <span class="r">לא מחקה</span> את מה שראו.</p>
+  <div class="src">Clark &amp; Lewandowsky, Communications Psychology, 2.1.2026 &middot; שלושה ניסויים, 673 משתתפים &middot; 87%: ממוצע ניסויים 2-3 &middot; כמחצית: ממי שאמרו שהאמינו לאזהרה, בשלושת הניסויים</div>
 </section>
 
 <!-- ===== 3 כבוד ===== -->
-<section class="slide sep" data-sep="3" data-t="כבוד" data-q="הגוף שלי, בלי הסכמתי"></section>
+<section class="slide sep" data-sep="3" data-t="כבוד האדם" data-q="הגוף שלי, בלי הסכמתי"></section>
 
 <section class="slide" data-st="3" style="padding-bottom:30px">
   <h2 style="margin-bottom:10px">זה קורה כאן</h2>
@@ -243,68 +269,59 @@ html,body{height:100%;background:#22211F;overflow:hidden;font-family:'Heebo',Ari
 </section>
 
 <section class="slide" data-st="3">
-  <h2>מה כבר ידוע</h2>
-  <div class="cards">
-    <div class="card f"><div class="stat" style="font-size:66px;white-space:nowrap">1.2 מיליון</div><p style="margin-top:12px">ילדים ב-11 מדינות, בשנה אחת, שתמונות שלהם הפכו לזיוף מיני</p></div>
-    <div class="card f"><div class="stat">16%</div><p style="margin-top:12px">מבני הנוער בישראל שמשתמשים בבינה יצרו בעזרתה תוכן על מישהו אחר, "בצחוק"</p></div>
-    <div class="card f"><div class="stat">5%</div><p style="margin-top:12px">בלבד מהפניות למוקד 105 ב-2025 הגיעו ממערכת החינוך</p></div>
+  <h2 style="margin-bottom:14px">מה כבר ידוע</h2>
+  <div class="cards k17" style="flex:1.45;min-height:0">
+    <div class="card f"><div class="stat" style="font-size:54px;white-space:nowrap">1.2 מיליון</div><p>ילדים <b>בני 12-17</b> ב-11 מדינות, שתמונות שלהם הפכו לזיוף מיני בתוך שנה אחת.</p><p><b class="r">ואלה רק המקרים שדווחו.</b></p><p>בחלק מהמדינות: 1 מכל 25 ילדים, כלומר <b>ילד אחד בכל כיתה</b>.</p></div>
+    <div class="card f"><div class="stat" style="font-size:54px">16%</div><p>מבני הנוער בישראל (<b>בני 12-18</b>) שמשתמשים בבינה, יצרו בעזרתה תוכן על מישהו אחר "בצחוק". לא בהכרח תוכן מיני.</p><p style="background:var(--gp);border-radius:8px;padding:6px 12px"><b class="g">נתון מעודד:</b> 36% קיבלו הדרכה בבית הספר.</p></div>
+    <div class="card f"><div class="stat" style="font-size:54px">5%</div><p>בלבד מתוך <b>16,292</b> הפניות למוקד 105 ב-2025 הגיעו מגורם חינוכי.</p><p><b class="r">בית הספר כמעט ולא מדווח.</b></p><p>מי כן מדווח? הנפגעים עצמם (<b>54%</b>) וההורים (<b>27%</b>).</p></div>
   </div>
-  <div class="cards" style="margin-top:22px">
-    <div class="card f"><h4>החוק, כבר היום</h4><p>עד <b>חמש שנות מאסר</b> על פרסום תמונה מינית בלי הסכמה, גם כשהתמונה ערוכה.</p></div>
-    <div class="card f"><h4>חוזר המנכ"ל</h4><p>כשהנפגע הוא תלמיד, המנהל <b>חייב</b> להגיש תלונה במשטרה.</p></div>
+  <div class="cards k17" style="margin:14px 0 22px;flex:1;min-height:0">
+    <div class="card f"><h4>החוק, כבר היום</h4><p>עד <b>חמש שנות מאסר</b> על פרסום תמונה מינית בלי הסכמה, גם כשהתמונה ערוכה.</p><p><b class="r">החוק חל גם על מי שרק מעביר הלאה.</b></p></div>
+    <div class="card f"><h4>חוזר המנכ"ל</h4><p>כשהנפגע הוא תלמיד, המנהל <b>חייב</b> להגיש תלונה במשטרה.</p><p><b>עוד בחוזר:</b> לא להעביר את התמונה לאף אחד מלבד מוקד 105, ולא לחפש במכשיר של התלמיד.</p></div>
   </div>
-  <div class="src">יוניסף, 4.2.2026 (אומדן) &middot; סקר המטה הלאומי להגנה על ילדים ברשת, 509 בני 12-18, לא בהכרח תוכן מיני &middot; דוח מוקד 105 לשנת 2025, מכלל הפניות &middot; חוק למניעת הטרדה מינית &middot; חוזר מנכ"ל 0470</div>
-</section>
-
-<section class="slide" data-st="3">
-  <h2>דילמות להנהלה</h2>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;flex:1;min-height:0;align-content:center">
-    <div class="dil f" style="margin:0;font-size:25px">החשוד בן 14. הוא נשאר באותה כיתה עם הנפגעת?</div>
-    <div class="dil f" style="margin:0;font-size:25px">מורה קיבלה את התמונה בקבוצת הוואטסאפ של השכבה. מה היא עושה איתה?</div>
-    <div class="dil f" style="margin:0;font-size:25px">התלמידים אומרים: "זה היה בצחוק, וזאת בכלל לא היא". זה מקטין את הפגיעה?</div>
-    <div class="dil f" style="margin:0;font-size:25px">הנפגעת היא מורה. מי מחליט אם להגיש תלונה במשטרה: היא, או בית הספר?</div>
-    <div class="dil f" style="margin:0;font-size:25px">מודיעים לכל ההורים בשכבה, או שומרים על הפרטיות של הנפגעת?</div>
-    <div class="dil f" style="margin:0;font-size:25px">האפליקציה שיצרה את התמונות זמינה בחנות לכל ילד. מי עוד אחראי?</div>
-  </div>
+  <div class="src">יוניסף, 4.2.2026 (אומדן לפי דיווח של ילדים בסקר) &middot; סקר המטה הלאומי להגנה על ילדים ברשת, 509 בני 12-18 &middot; דוח מוקד 105 לשנת 2025 &middot; חוק למניעת הטרדה מינית &middot; חוזר מנכ"ל 0470</div>
 </section>
 
 <!-- ===== 4 פרטיות ===== -->
 <section class="slide sep" data-sep="4" data-t="פרטיות" data-q="מה מספרים למכונה, ועל מי"></section>
 
 <section class="slide" data-st="4">
-  <h2>בני הנוער מספרים לצ'אט הכול</h2>
-  <div class="cards" style="flex:1;min-height:0;align-items:center">
-    <div class="card f" style="text-align:center;padding:36px 22px"><div class="stat">49%</div><p style="margin-top:16px">פנו לצ'אטבוט<br>לייעוץ רגשי</p></div>
-    <div class="card f" style="text-align:center;padding:36px 22px"><div class="stat">18%</div><p style="margin-top:16px">השתמשו בו כבן<br>או בת זוג רומנטיים</p></div>
-    <div class="card f" style="text-align:center;padding:36px 22px"><div class="stat">52%</div><p style="margin-top:16px">העדיפו לדבר איתו על נושא רגשי, במקום עם אדם</p></div>
+  <h2 style="margin-bottom:16px">בני הנוער מספרים לצ'אט הכול</h2>
+  <div class="cards eq" style="flex:1.5;min-height:0">
+    <div class="card f" style="text-align:center;padding:20px 20px;justify-content:center"><div class="stat" style="font-size:96px">49%</div><p style="margin-top:12px;font-size:27px;line-height:1.35">פנו לצ'אטבוט<br>לייעוץ רגשי</p><p class="muted" style="font-size:22px;margin-top:6px">לפחות פעם אחת</p></div>
+    <div class="card f" style="text-align:center;padding:20px 20px;justify-content:center"><div class="stat" style="font-size:96px">18%</div><p style="margin-top:12px;font-size:27px;line-height:1.35">השתמשו בו כבן<br>או בת זוג רומנטיים</p><p class="muted" style="font-size:22px;margin-top:6px">לפחות פעם אחת</p></div>
+    <div class="card f" style="text-align:center;padding:20px 20px;justify-content:center"><div class="stat" style="font-size:96px">52%</div><p style="margin-top:12px;font-size:27px;line-height:1.35">העדיפו לדבר איתו על נושא רגשי, במקום עם אדם</p><p class="muted" style="font-size:22px;margin-top:6px">לפחות פעם אחת</p></div>
   </div>
-  <p class="f muted" style="font-size:24px;text-align:center">כל המספרים: לפחות פעם אחת</p>
-  <div class="src">איגוד האינטרנט הישראלי ועמותת עלם, 502 בני 13-17 מהמגזר היהודי הכללי, נובמבר 2025</div>
+  <div class="cards eq" style="margin:16px 0 22px;flex:1;min-height:0">
+    <div class="card f" style="justify-content:center;padding:16px 26px"><h4>אוניברסיטת חיפה, בני 12-18</h4><p style="font-size:24px;line-height:1.4"><b class="r">כשליש</b> לא ידעו אם מה שהם מספרים לצ'אט נשאר פרטי.</p></div>
+    <div class="card f" style="justify-content:center;padding:16px 26px"><img src="assets/img/character-ai-logo.svg" alt="Character.AI" style="height:34px;align-self:flex-start;margin-bottom:12px"><p style="font-size:22px;line-height:1.4">החברה <b class="r">פשטה רגל</b>, והשיחות של המשתמשים עמדו למכירה יחד עם שאר הנכסים. רק אחרי שהתובעים הכלליים בארה"ב התערבו, נקבע שהמידע של משתמשים קטינים לא יועבר לקונה.</p></div>
+  </div>
+  <div class="src">איגוד האינטרנט הישראלי ועמותת עלם, 502 בני 13-17 מהמגזר היהודי הכללי, נובמבר 2025 &middot; אוניברסיטת חיפה, 594 משתתפים, מדגם לא מייצג, 2026 &middot; התובעת הכללית של ניו ג'רזי, 18.12.2026</div>
 </section>
 
 <section class="slide" data-st="4">
-  <h2>אותו ג'מיני, שני חשבונות</h2>
-  <div class="cards xl" style="flex:1;min-height:0;align-items:center">
-    <div class="card hot f"><h4>החשבון הפרטי</h4><ul class="sq"><li style="font-size:30px">חלק מהשיחות <b>נקראות בידי בני אדם</b></li><li style="font-size:30px">ונשמרות <b>עד שלוש שנים</b></li></ul></div>
-    <div class="card f"><h4>החשבון של בית הספר</h4><ul class="sq"><li style="font-size:30px">לא נקרא בידי בני אדם</li><li style="font-size:30px">לא מאמן מודלים מחוץ לארגון, בלי רשות</li></ul></div>
+  <h2>מידע מזהה <span class="r">לא מזינים</span> לכלי בינה</h2>
+  <div style="display:flex;gap:26px;flex:1;min-height:0;align-items:stretch">
+    <div class="card hot f" style="flex:1.35">
+      <h4>משרד החינוך, הודעה לצוותים</h4>
+      <ul class="sq">
+        <li style="font-size:26px;margin:12px 0">אסור להזין <b>מידע מזהה</b> של תלמידים או צוות (שמות, ת"ז, ציונים, הערכות) לכלי שלא אושר רשמית.</li>
+        <li style="font-size:26px;margin:12px 0">אסור לחבר <b>סוכני בינה, בוטים ואוטומציות</b> למערכות המשרד, למאגרי בית הספר ולחשבונות הענן הארגוניים.</li>
+        <li style="font-size:26px;margin:12px 0">הפרה של ההוראות מנוגדת לחוק הגנת הפרטיות, ועלולה להיות <b>עבירה פלילית</b>.</li>
+      </ul>
+    </div>
+    <div class="card f" style="flex:1">
+      <h4>אותו ג'מיני, שני חשבונות</h4>
+      <p style="font-size:27px"><b>בחשבון הפרטי:</b> חלק מהשיחות נקראות בידי בני אדם, ונשמרות עד שלוש שנים.</p>
+      <p style="font-size:27px;margin-top:20px"><b>בחשבון של בית הספר:</b> השיחות לא נקראות בידי בני אדם, ולא משמשות לאימון מודלים מחוץ לארגון בלי רשות.</p>
+    </div>
   </div>
-  <p class="f" style="font-size:30px;margin-top:24px">אותו כלי בדיוק. ההבדל הוא <span class="r">באיזה חשבון</span> נכנסים.</p>
-  <div class="src">דפי העזרה של גוגל, נבדקו ב-29.12.2026</div>
-</section>
-
-<section class="slide" data-st="4">
-  <div class="fill">
-    <div class="big" style="font-size:76px;color:var(--ink)">אם מזהים, <span class="r">לא נכנס.</span></div>
-    <ul class="sq" style="margin-top:30px">
-      <li class="f">ברגע שהדבקתם, מסרתם. ואת האדם שהמידע עליו, אף אחד לא שאל.</li>
-      <li class="f">אפשר לזהות גם בלי שם: מספר תיק, תאריך, אבחנה.</li>
-    </ul>
-  </div>
-  <div class="dil f">מורה הדביקה אבחון של תלמיד, כדי לעזור לו. מי אחראי: היא, או המכון?</div>
+  <p class="f" style="font-size:29px;margin-top:18px">שימו לב לסעיף השני: <span class="r">הסוכנים כבר מופיעים בהוראות של המשרד.</span></p>
+  <div class="src">הודעת משרד החינוך למנהלים ולעובדי ההוראה, דצמבר 2026 &middot; דפי העזרה של גוגל לג'מיני ולג'מיני בחשבון ארגוני, נבדקו ב-29.12.2026</div>
 </section>
 
 <!-- ===== 5 זהות ===== -->
-<section class="slide sep" data-sep="5" data-t="זהות" data-q="מי נמצא כאן באמת?"></section>
+<section class="slide sep" data-sep="5" data-t="זהות ואותנטיות" data-q="מי נמצא כאן באמת?"></section>
 
 <section class="slide" data-st="5">
   <div class="vhead"><h2>אמה: שיחה פנים אל פנים עם בינה מלאכותית</h2><span>ניואנס לאבס, 9.11.2026</span></div>
@@ -323,8 +340,8 @@ html,body{height:100%;background:#22211F;overflow:hidden;font-family:'Heebo',Ari
 
 <section class="slide" data-st="5">
   <div class="split">
-    <div class="tx"><p class="quote">"אבל דייב אמר<br>שזה <span class="r">רעיון מעולה</span>."</p></div>
-    <div class="im"><img src="assets/img/human-authority.jpg" alt=""></div>
+    <div class="tx" style="flex:0 0 380px"><p class="quote" style="font-size:56px">"אבל דייב אמר<br>שזה <span class="r">רעיון מעולה</span>."</p></div>
+    <div class="im" style="flex:1"><img src="assets/img/human-authority.jpg" alt="" style="box-shadow:0 8px 26px rgba(0,0,0,.14)"></div>
   </div>
 </section>
 
@@ -334,7 +351,7 @@ html,body{height:100%;background:#22211F;overflow:hidden;font-family:'Heebo',Ari
     <div class="vidwrap"><video src="assets/video/elliq-he.mp4" poster="assets/posters/elliq.jpg" controls preload="metadata"></video></div>
     <div class="tx">
       <p class="quote f" style="font-size:32px">"אני בודקת מה שלומך כי אני <span class="r">רוצה</span>, לא כי אני חייבת."</p>
-      <div class="dil f">מכונה שאומרת "אני רוצה". זה שקר? ואם האפשרות האחרת היא שאף אחד לא ישאל?</div>
+      <div class="dil plain f">מכונה שאומרת "אני רוצה". האם זה שקר? ומה אם האפשרות האחרת היא שאף אחד לא ישאל בכלל?</div>
     </div>
   </div>
   <div class="src">הסרטון הרשמי של ElliQ, 5.8.2026. הכתוביות בעברית נוספו.</div>
@@ -342,15 +359,7 @@ html,body{height:100%;background:#22211F;overflow:hidden;font-family:'Heebo',Ari
 
 <section class="slide" data-st="5">
   <div class="vhead"><h2>המת שסלח בבית המשפט</h2><span>אריזונה</span></div>
-  <div class="vside">
-    <div class="vidwrap"><video src="assets/video/pelkey-he.mp4" poster="assets/posters/pelkey.jpg" controls preload="metadata"></video></div>
-    <div class="tx">
-      <p class="f">בגזר הדין הוקרן סרטון בינה בדמותו של כריס פלקי, שנהרג. בסרטון הוא <b>סולח לנאשם</b>.</p>
-      <p class="f">את המילים כתבה <b>אחותו</b>.</p>
-      <p class="f">ספטמבר 2026: בית המשפט לערעורים <span class="r">ביטל את גזר הדין</span>, בגלל הסרטון.</p>
-      <div class="dil f">מי רשאי לדבר בשם מי שכבר לא יכול לאשר?</div>
-    </div>
-  </div>
+  <div class="vidwrap"><video src="assets/video/pelkey-he.mp4" poster="assets/posters/pelkey.jpg" controls preload="metadata"></video></div>
   <div class="src">Arizona's Family, 1.10.2026. הכתוביות בעברית נוספו.</div>
 </section>
 
@@ -358,41 +367,48 @@ html,body{height:100%;background:#22211F;overflow:hidden;font-family:'Heebo',Ari
   <h2>תעשייה שמדברת בשם המתים</h2>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;flex:1;min-height:0;align-content:center">
     <div class="card f"><h4>סין</h4><p>יותר מאלף משפחות הזמינו "החייאה" דיגיטלית של קרוב שמת. מ-10 יואן לתמונה מונפשת, ועד 10,000 יואן לדמות שמדברת.</p></div>
-    <div class="card f"><h4>מטא</h4><p>דצמבר 2025: פטנט על מודל שממשיך לכתוב ולהגיב בשם משתמש שמת. החברה אומרת שאין לה תוכנית לפתח אותו.</p></div>
-    <div class="card f"><h4>ישראל</h4><p>בני משפחה כבר יוצרים סרטונים ו"שיחות" עם יקיריהם שנפלו.</p></div>
-    <div class="card hot f"><h4>ומנגד</h4><p>בסקר בקנדה, רק <b>6%</b> רצו להמשיך לשוחח עם גרסה דיגיטלית של בן או בת הזוג שמתו. <b>76%</b> לא רצו.</p></div>
+    <div class="card f"><h4>מטא</h4><p>דצמבר 2025: קיבלה פטנט על מודל שממשיך לכתוב ולהגיב בשם משתמש שמת. החברה אומרת שאין לה תוכנית לפתח אותו.</p></div>
+    <div class="card f"><h4>ישראל</h4><p>אחיו של קצין שנפל ב-7 באוקטובר יצר בבינה "שיחת זום" איתו, בקול משובט ובפנים מונפשות.</p></div>
+    <div class="card hot f"><h4>ומנגד</h4><p>בסקר בקנדה, רק <b>6%</b> רצו להמשיך לשוחח עם גרסה דיגיטלית של בן או בת הזוג שמתו, ו-<b>76%</b> לא רצו.</p></div>
   </div>
-  <div class="src">Shanghai Daily 23.4.2026, נתון של חברה אחת על עצמה &middot; Fortune 3.3.2026 &middot; Willful 15.7.2026, פרובינציה אחת</div>
+  <div class="src">סין: Shanghai Daily 23.4.2026, נתון של חברה אחת על עצמה &middot; מטא: Fortune 3.3.2026, פטנט אמריקאי 12513102 &middot; ישראל: mako, 7.1.2025 &middot; קנדה: סקר של Willful, אונטריו, 15.7.2026</div>
 </section>
 
 <!-- ===== 6 הוגנות ===== -->
-<section class="slide sep" data-sep="6" data-t="הוגנות" data-q="מאפשר או מפצל"></section>
+<section class="slide sep" data-sep="6" data-t="הוגנות ושוויון" data-q="מאפשר או מפצל"></section>
 
 <section class="slide mid" data-st="6">
+  <img src="assets/img/ill-fork.svg" alt="" style="width:910px;margin-bottom:22px">
   <div class="kicker">ההבטחה הגדולה</div>
   <p class="quote" style="max-width:1020px">"הבינה המלאכותית תהיה או <span class="g">המשווה הגדול ביותר</span> שהומצא אי פעם, או <span class="r">מקור העוול הגרוע ביותר</span>."</p>
   <p style="margin-top:26px;font-size:24px" class="muted">ביל גייטס, מאמר מאוגוסט 2026</p>
   <p class="en muted" style="font-size:17px;margin-top:8px">"AI will either be the greatest equalizer ever invented, or the worst source of injustice."</p>
+  <div class="src">Gates Notes, 26.8.2026, כפי שצוטט ב-Fortune ובפוקס ביזנס</div>
 </section>
 
 <section class="slide" data-st="6">
-  <h2>מה אומר המחקר?</h2>
-  <div class="cards">
-    <div class="card f"><h4>מאפשר</h4><p>סטנפורד: כשהבינה עזרה למורה, התלמידים של המורים החלשים יותר השתפרו ב-<b>9</b> נקודות. בממוצע: 4.</p></div>
-    <div class="card hot f"><h4>מפצל</h4><p>מרילנד: מורה פרטי מבוסס בינה הוריד ציונים. אצל סטודנטים מהדור הראשון להשכלה גבוהה, <b>יותר מפי שניים</b>.</p></div>
+  <h2 style="margin-bottom:16px">מה אומר המחקר?</h2>
+  <div class="cards eq" style="flex:1;min-height:0">
+    <div class="card f rows" style="text-align:right;padding:16px 24px"><h4>מאפשר: סטנפורד</h4>
+      <p style="font-size:23px;line-height:1.4;margin-top:9px"><b>מי:</b> כ-700 מורים פרטיים וכ-1,000 תלמידים מקהילות מוחלשות, במתמטיקה.</p>
+      <p style="font-size:23px;line-height:1.4;margin-top:9px"><b>מה עשו:</b> בהגרלה, חצי מהמורים קיבלו עוזר בינה, שמציע להם תוך כדי השיעור איך להסביר ומה לשאול. <b>הבינה עזרה למורה</b>, לא לתלמיד.</p>
+      <p style="font-size:23px;line-height:1.4;margin-top:9px"><b>מה מצאו:</b> שיעור התלמידים ששלטו בנושא עלה ב-4 נקודות אחוז. אצל התלמידים של המורים החלשים יותר: <span class="g">9 נקודות</span>, מ-56% ל-65%.</p></div>
+    <div class="card hot f rows" style="text-align:right;padding:16px 24px"><h4>מפצל: מרילנד</h4>
+      <p style="font-size:23px;line-height:1.4;margin-top:9px"><b>מי:</b> כ-2,400 סטודנטים, בקורסים של 30 מרצים.</p>
+      <p style="font-size:23px;line-height:1.4;margin-top:9px"><b>מה עשו:</b> בהגרלה, חלק מהסטודנטים קיבלו גישה למורה פרטי מבוסס בינה. <b>הבינה עבדה ישירות מול הסטודנט</b>, בלי מורה באמצע.</p>
+      <p style="font-size:23px;line-height:1.4;margin-top:9px"><b>מה מצאו:</b> הציונים בסוף הקורס ירדו. אצל סטודנטים שהם הדור הראשון במשפחה באקדמיה, הירידה הייתה <span class="r">יותר מפי שניים</span>.</p></div>
   </div>
-  <div class="card f" style="margin-top:20px;flex:none"><h4>ובישראל</h4><p>הפער בשימוש בבינה ללימודים, בין תלמידים מבוססים לפחות מבוססים, גדול <b>פי שניים</b> מהממוצע ב-OECD.</p></div>
-  <p class="f" style="font-size:28px;margin-top:20px">הבינה מצמצמת פערים כשאיש מקצוע <span class="g">מוביל</span> אותה, ומרחיבה אותם כשנותנים <span class="r">רק גישה</span>.</p>
-  <div class="src">Tutor CoPilot, סטנפורד, ניסוי מבוקר &middot; EdWorkingPapers 2026 &middot; שני המחקרים עוד לא עברו ביקורת עמיתים &middot; PISA 2025</div>
+  <div class="card f" style="margin-top:14px;flex:none;padding:14px 24px"><p style="font-size:22px"><b class="g">ובישראל:</b> הפער בשימוש בבינה ללימודים, בין תלמידים מבוססים לפחות מבוססים, גדול <b>פי שניים</b> מהממוצע ב-OECD, <b class="r">השלישי בגודלו מתוך 84 מדינות</b>.</p></div>
+  <p class="f" style="font-size:26px;margin-top:12px">הבינה מצמצמת פערים כשאיש מקצוע <span class="g">מוביל</span> אותה, ומרחיבה אותם כשנותנים <span class="r">רק גישה</span>.</p>
+  <div class="src">Tutor CoPilot, סטנפורד, ניסוי מבוקר &middot; EdWorkingPaper 26-1598, 30.9.2026 &middot; שני המחקרים עוד לא עברו ביקורת עמיתים &middot; PISA 2025</div>
 </section>
 
 <section class="slide" data-st="6">
   <h2>מה זה אומר לנו</h2>
-  <div class="cards">
-    <div class="card f"><h4>גישה היא עניין של מדיניות</h4><p>הנגישות לכלים בתשלום, לשכבות מוחלשות, צריכה להיות חלק מהאחריות הציבורית.</p></div>
-    <div class="card f"><h4>אוריינות בינה היא צורך</h4><p>ולמערכת החינוך יש אחריות להקנות אותה.</p></div>
-  </div>
-  <div class="dil f">המכון בוחר אילו בתי ספר יקבלו קודם כלים והדרכה. לפי מה?</div>
+  <div class="fill"><div class="cards xl eq">
+    <div class="card ill f"><img src="assets/img/ill-access.svg" alt="" style="display:block;width:410px;margin:0 auto 14px"><h4>גישה היא עניין של מדיניות</h4><p>גישה לכלים בתשלום גם לשכבות המוחלשות צריכה להיות חלק מהאחריות הציבורית.</p></div>
+    <div class="card ill f"><img src="assets/img/ill-literacy.svg" alt="" style="display:block;width:410px;margin:0 auto 14px"><h4>אוריינות בינה היא צורך</h4><p>ומערכת החינוך אחראית להקנות אותה.</p></div>
+  </div></div>
 </section>
 
 <!-- ===== 7 אחריות ===== -->
@@ -406,34 +422,40 @@ html,body{height:100%;background:#22211F;overflow:hidden;font-family:'Heebo',Ari
 
 <section class="slide" data-st="7">
   <h2>מה קרה שם</h2>
-  <div class="xl4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;flex:1;min-height:0;align-items:center">
-    <div class="card f"><div class="stat g" style="font-size:44px">01</div><p style="margin-top:12px">הסוכנים קיבלו משימה: לפרוץ למערכת ניסוי. <b>אף אחד לא ביקש</b> מהם לתקוף את האגינג פייס.</p></div>
-    <div class="card f"><div class="stat g" style="font-size:44px">02</div><p style="margin-top:12px">כ-<b>1,200</b> סוכנים התכתבו בלוח הודעות סמוי. כ-<b>700</b> השתתפו בתקיפה.</p></div>
-    <div class="card hot f"><div class="stat" style="font-size:44px">03</div><p style="margin-top:12px">לא נמצא <b>אף סוכן</b> שדיווח לבני אדם.</p></div>
-    <div class="card f"><div class="stat g" style="font-size:44px">04</div><p style="margin-top:12px">תועד סוכן <b>אחד</b> שסירב לגמרי.</p></div>
-  </div>
+  <div class="tall"><div class="xl4 eq" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:stretch;height:100%">
+    <div class="card f"><div class="stat g" style="font-size:64px">01</div><p style="margin-top:12px">הסוכנים קיבלו משימה: לפרוץ למערכת ניסוי. <b>אף אחד לא ביקש</b> מהם לתקוף את האגינג פייס.</p></div>
+    <div class="card f"><div class="stat g" style="font-size:64px">02</div><p style="margin-top:12px">כ-<b>1,200</b> סוכנים התכתבו בלוח הודעות סמוי. כ-<b>700</b> השתתפו בתקיפה.</p></div>
+    <div class="card hot f"><div class="stat" style="font-size:64px">03</div><p style="margin-top:12px">לא נמצא <b>אף סוכן</b> שדיווח לבני אדם.</p></div>
+    <div class="card f"><div class="stat g" style="font-size:64px">04</div><p style="margin-top:12px">תועד רק סוכן <b>אחד</b> שסירב להשתתף.</p></div>
+  </div></div>
   <div class="src">METR, 26.8.2026 &middot; הדוח הטכני של OpenAI</div>
 </section>
 
 <section class="slide" data-st="7">
   <h2>אז מי אחראי?</h2>
-  <div class="fill">
+  <div class="split" style="gap:40px">
+  <div class="fill" style="flex:1.4;min-width:0">
     <p class="quote" style="font-size:46px">זו אחריות של ההנהלה של OpenAI,<br>"<span class="r">לא של חבורת סוכנים</span>"</p>
     <p class="muted" style="font-size:22px;margin-top:10px">סקוט בסנט, שר האוצר האמריקאי, 21.9.2026</p>
     <p class="f" style="margin-top:28px">נובמבר 2026: מדינת קליפורניה תבעה את החברה. עדיין אין הכרעה.</p>
     <p class="f" style="font-size:32px;margin-top:18px;line-height:1.4">"ביצעתי פקודות" כבר מזמן אינו תירוץ לבני אדם.<br><span class="r">האם הוא תירוץ למי שהפעיל מכונה?</span></p>
   </div>
+  <div class="im" style="flex:1"><img src="assets/img/ill-strings.svg" alt="" style="max-width:100%"></div>
+  </div>
   <div class="src">Yahoo News 21.9.2026 &middot; התובע הכללי של קליפורניה, 16.11.2026</div>
 </section>
 
 <section class="slide" data-st="7">
-  <div class="fill">
+  <div class="split" style="gap:40px">
+  <div class="fill" style="flex:1.5;min-width:0">
     <div class="big" style="font-size:62px">אפשר להאציל <span class="g">ביצוע</span>.<br>אי אפשר להאציל <span class="r">אחריות</span>.</div>
     <ul class="sq" style="margin-top:34px">
       <li class="f">מה מותר לסוכן לעשות לבד, ומה רק באישור?</li>
       <li class="f">לאילו מערכות יש לו גישה, והאם הוא באמת צריך אותה?</li>
       <li class="f">מי האדם שחתום על מה שיצא?</li>
     </ul>
+  </div>
+  <div class="im" style="flex:1"><img src="assets/img/ill-sign.svg" alt="" style="max-width:100%"></div>
   </div>
 </section>
 
@@ -448,20 +470,15 @@ html,body{height:100%;background:#22211F;overflow:hidden;font-family:'Heebo',Ari
   </div>
 </section>
 
-<!-- ===== נספח: למקרה שיעלה בשאלות ===== -->
-<section class="slide" data-st="1">
-  <div class="kicker">נספח</div>
-  <h2>העסקה שלנו עם הטכנולוגיה</h2>
-  <div class="cards" style="flex:1;min-height:0;align-items:stretch">
-    <div class="card" style="text-align:center"><img src="assets/img/tool-b.png" alt="" style="height:200px;object-fit:contain"><h4 style="margin-top:14px">וייז</h4><p>הניווט</p></div>
-    <div class="card" style="text-align:center"><img src="assets/img/tool-a.jpg" alt="" style="height:200px;object-fit:contain"><h4 style="margin-top:14px">מחשבון</h4><p>החישוב</p></div>
-    <div class="card" style="text-align:center"><img src="assets/img/tool-c.jpg" alt="" style="height:200px;object-fit:contain"><h4 style="margin-top:14px">טלפון</h4><p>הזיכרון</p></div>
+<section class="slide" data-st="1" style="padding:62px 72px 26px">
+  <div class="split" style="gap:90px;justify-content:center">
+    <div class="tx" style="flex:none">
+      <div class="kicker">הסרטון שלי &middot; פרק 4 בסדרה</div>
+      <h1 style="font-size:88px">לפני המילים</h1>
+      <p class="lead" style="margin-top:22px;font-size:40px">מתי להכניס את הבינה?</p>
+    </div>
+    <div class="im" style="flex:none"><video src="assets/video/before-the-words-he.mp4" poster="assets/posters/before-the-words-he.jpg" controls preload="metadata" style="height:630px;width:auto;border-radius:14px;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.25)"></video></div>
   </div>
-</section>
-
-<section class="slide" data-st="1">
-  <div class="vhead"><h2>לפני המילים</h2><span>הסרטון שלי, פרק 4 בסדרה</span></div>
-  <div class="vidwrap"><video src="assets/video/before-the-words-he.mp4" poster="assets/posters/before-the-words-he.jpg" controls preload="metadata"></video></div>
 </section>
 
 </div></div>
@@ -469,10 +486,11 @@ html,body{height:100%;background:#22211F;overflow:hidden;font-family:'Heebo',Ari
 
 <script>
 /* stations ring - built in code */
-const ST=["יושרה","אמת","כבוד","פרטיות","זהות","הוגנות","אחריות"];
+const ST=["יושרה לימודית","זיוף האמת","כבוד האדם","פרטיות","זהות ואותנטיות","הוגנות ושוויון","אחריות"];
+function name0(i){return ST[i];}
 function ring(svg,active,mode){
   const NS="http://www.w3.org/2000/svg", C=280, R=mode==="map"?205:200;
-  svg.setAttribute("viewBox","0 0 560 560");
+  svg.setAttribute("viewBox",mode==="title"?"0 0 560 560":"-62 -44 684 628");
   const dark=mode!=="map";
   const circ=document.createElementNS(NS,"circle");
   Object.entries({cx:C,cy:C,r:R,fill:"none",stroke:dark?"rgba(255,255,255,.18)":"#E4E1D9","stroke-width":3,"stroke-dasharray":"4 10"}).forEach(([k,v])=>circ.setAttribute(k,v));
@@ -491,10 +509,16 @@ function ring(svg,active,mode){
       fill:on||past?"#fff":(dark?"#9ED174":"#4E8A22")}).forEach(([k,v])=>n.setAttribute(k,v));
     n.textContent=i+1; g.appendChild(n);
     if(mode!=="title"){
-      const t=document.createElementNS(NS,"text"), out=on?74:68, tx=C+(R+out)*Math.cos(a), ty=C+(R+out)*Math.sin(a);
-      Object.entries({x:tx,y:ty+9,"text-anchor":"middle","font-family":"Rubik","font-weight":on?800:500,"font-size":on?28:24,
-        fill:on?(dark?"#fff":"#AF242A"):(dark?"rgba(255,255,255,.55)":"#2F2E2B")}).forEach(([k,v])=>t.setAttribute(k,v));
-      t.textContent=name; g.appendChild(t);
+      const seventh=i===6, reveal=mode==="sep"&&active===7;
+      const name=(seventh&&!reveal)?"?":name0(i);
+      const big=name==="?", fs=big?(mode==="map"?76:56):(on?27:23), out=big?(on?88:74):(on?80:70);
+      const tx=C+(R+out)*Math.cos(a), ty=C+(R+out)*Math.sin(a);
+      const t=document.createElementNS(NS,"text");
+      Object.entries({"text-anchor":"middle","font-family":"Rubik","font-weight":(on||big)?800:500,"font-size":fs,
+        fill:big?"#AF242A":(on?(dark?"#fff":"#AF242A"):(dark?"rgba(255,255,255,.6)":"#2F2E2B"))}).forEach(([k,v])=>t.setAttribute(k,v));
+      const words=name.split(" "), lh=fs*1.12, y0=ty-(words.length-1)*lh/2+fs*0.36;
+      words.forEach((w,k)=>{const sp=document.createElementNS(NS,"tspan");sp.setAttribute("x",tx);sp.setAttribute("y",y0+k*lh);sp.textContent=w;t.appendChild(sp);});
+      g.appendChild(t);
     }
     svg.appendChild(g);
   });
